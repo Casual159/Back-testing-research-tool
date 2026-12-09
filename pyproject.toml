@@ -46,3 +46,6 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v"
+markers = [
+    "bac_server: checks against a snapshot of the live BAC engine (refresh via MCP dry-run)",
+]
