@@ -22,6 +22,19 @@ jobs:
       - name: Run backtest validation tests
         run: pytest tests/backtest_validation/ -v --tb=short
 
+      - name: Run feature validation tests
+        run: pytest tests/feature_validation/ -v --tb=short
+        env:
+          FEATURE_METRICS_PATH: reports/feature_validation_metrics.json
+
+      - name: Upload feature metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-validation-metrics
+          path: reports/feature_validation_metrics.json
+          if-no-files-found: ignore
+
   frontend-build:
     name: Frontend Build
     runs-on: ubuntu-latest
